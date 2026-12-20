@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f59e0b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fef3c7'/%3E%3C/svg%3E" />
+    <title>Blast Zone v4 — Physics & Destruction Range</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0f14;
+        color: #e6edf3;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #app, #canvas-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #canvas-wrap canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+      #bz-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 42%, #19222d 0%, #090d12 72%);
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #bz-loading.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .bz-load-brand {
+        font-size: clamp(22px, 4vw, 34px);
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #f4f7fb;
+        margin-bottom: 6px;
+      }
+      .bz-load-sub {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #f59e0b;
+        margin-bottom: 24px;
+      }
+      .bz-load-track {
+        width: min(300px, 76vw);
+        height: 4px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bz-load-bar {
+        width: 12%;
+        height: 100%;
+        background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde68a);
+        transition: width 0.25s ease;
+      }
+      .bz-load-status {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #8b9bb0;
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-wrap"></div>
+      <div id="hud-root"></div>
+    </div>
+    <div id="bz-loading">
+      <div class="bz-load-brand">BLAST ZONE v4</div>
+      <div class="bz-load-sub">Swisdak &middot; Glasstone &amp; Dolan &middot; UFC 3-340-02</div>
+      <div class="bz-load-track"><div id="bz-load-bar" class="bz-load-bar"></div></div>
+      <div id="bz-load-status" class="bz-load-status">Initializing renderer&hellip;</div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
